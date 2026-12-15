@@ -20,6 +20,10 @@ Install **Go 1.25.14**. On Windows x64, run `.\build-finder.ps1`. From Linux, ru
 
 Portable unit tests: `go test -race ./pia ./piatest`. Compile-only check: `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build ./...` on Linux, after running the build script for application resources. Windows CI also builds the ZIP.
 
+## Build the single-file Setup EXE
+
+See [RUN.md](RUN.md) for the full commands, prerequisites, and verification steps. This builds a self-contained installer from the app and Wintun DLL in the current checkout.
+
 ## Limits
 
 - A fresh handshake plus successful tunnel-bound HTTP distinguishes actual VPN connectivity from simple reachability. Your ISP, system firewall, data cap, test server, and route can all affect measured results. The upload/download figures are single-transfer throughput, not guaranteed bandwidth.
