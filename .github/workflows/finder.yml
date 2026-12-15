@@ -1,0 +1,26 @@
+name: Finder Windows build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.14'
+      - name: Test Finder packages
+        run: go test ./pia/... ./piatest/...
+      - name: Build installer ZIP
+        shell: powershell
+        run: .\build-finder.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pia-amneziawg-finder-windows-x64
+          path: |
+            dist/PIA-AmneziaWG-Finder-Windows-x64.zip
+            dist/finder/PIA-AmneziaWG-Finder.exe
